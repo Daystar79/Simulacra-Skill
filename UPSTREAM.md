@@ -1,18 +1,18 @@
-# Upstream provenance and synchronization
+# Simulacra source
 
-Source: https://github.com/Daystar79/Simulacra (main)
+Bundled unchanged from [Daystar79/Simulacra at a0f82af](https://github.com/Daystar79/Simulacra/tree/a0f82af7f1c733db61753eb532df859fe6dc2ad3). Each source below maps to references/ by basename. See LICENSE.md.
 
-This repository is an independent downstream distribution. Its bundled reference files are copied from upstream and should be synchronized only through reviewed pull requests. Do not automatically overwrite local skill instructions or publish author-local character data.
+- Framework/CognitivePipeline.md
+- Framework/Design_QA_Protocol.md
+- Framework/Main.md
+- Framework/modules.yaml
+- Framework/rules_index.yaml
+- Framework/LLM_SLM_CONTRACT.md
+- Framework/Psychology/realm_data.yaml
+- Framework/Schemas/psychosomatic_state.json
+- Characters/_template.yaml
+- Characters/_log_template.yaml
+- LICENSE
+- DISCLAIMER.md
 
-## Reference mapping
-- `references/CognitivePipeline.md` ← `Framework/CognitivePipeline.md`
-- `references/Rules_Index.md` ← `Framework/Rules_Index.md`
-- `references/Modules.md` ← `Framework/Modules.md`
-- `references/Main.md` ← `Framework/Main.md`
-- `references/Design_QA_Protocol.md` ← `Framework/Design_QA_Protocol.md`
-- `references/realm_data.yaml` ← `Framework/Psychology/realm_data.yaml`
-- `references/psychosomatic_state.json` ← `Framework/Schemas/psychosomatic_state.json`
-- `references/_template.md` ← `Characters/_template.md`
-- `references/_log_template.yaml` ← `Characters/_log_template.yaml`
-
-Upstream framework specifications and templates: CC BY-SA 4.0; upstream software utilities: MIT. Copyright Robert Weast (2026). See https://github.com/Daystar79/Simulacra/blob/main/LICENSE.md.
+Use a separate checkout of this revision for live Golem. Follow its README and Muse.AI/INSTALLATION.md. Review upstream changes before refreshing this list. Exclude personal profiles, databases and populated logs.

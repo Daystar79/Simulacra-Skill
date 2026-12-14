@@ -1,6 +1,6 @@
 # Install Simulacra without Git
 
-Download the archives from a tagged GitHub Release or a successful GitHub Actions build artifact.
+Download [the ChatGPT ZIP](dist/simulacra-chatgpt.zip) or [the standard ZIP](dist/simulacra.zip) using GitHub’s Download raw file button. For live sessions, install the separate runtime described in [UPSTREAM.md](UPSTREAM.md).
 
 ## ChatGPT plugin upload
 

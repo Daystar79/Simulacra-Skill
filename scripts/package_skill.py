@@ -1,27 +1,19 @@
 #!/usr/bin/env python3
 """Build offline Simulacra Agent Skill and ChatGPT plugin archives."""
 from pathlib import Path
+from validate_skill import REQUIRED
 import argparse
 import subprocess
 import sys
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL_FILES = ["SKILL.md", "LICENSE.md", "UPSTREAM.md"]
-EXCLUDED_DIRS = {".git", ".github", "__pycache__", "dist", "tests", ".venv"}
-EXCLUDED_SUFFIXES = {".pyc", ".pyo"}
-
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, default=ROOT / "dist")
     args = parser.parse_args()
     subprocess.run([sys.executable, str(ROOT / "scripts" / "validate_skill.py")], check=True)
-    files = [ROOT / rel for rel in SKILL_FILES]
-    for subdir in ("references", "scripts"):
-        for path in sorted((ROOT / subdir).rglob("*")):
-            if path.is_file() and not any(p in EXCLUDED_DIRS for p in path.relative_to(ROOT).parts) and path.suffix not in EXCLUDED_SUFFIXES:
-                files.append(path)
-    files = sorted(set(files))
+    files = [ROOT / rel for rel in sorted(REQUIRED + ["scripts/validate_skill.py", "scripts/package_skill.py"])]
     args.output.mkdir(parents=True, exist_ok=True)
     formats = [
         ("simulacra.skill", "simulacra/"),

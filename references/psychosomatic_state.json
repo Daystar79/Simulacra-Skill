@@ -28,10 +28,39 @@
         "arousal",
         "stress",
         "fatigue",
-        "pain",
         "primary_somatic_zones"
       ],
+      "anyOf": [
+        { "required": ["physical_pain", "emotional_distress", "physical_pain_tolerance", "emotional_distress_tolerance"] },
+        { "required": ["pain"] }
+      ],
       "properties": {
+        "endocrine_state": {
+          "type": "object",
+          "description": "Tonic sex steroid indices and current stress hormone load.",
+          "required": ["estradiol", "testosterone", "cortisol"],
+          "properties": {
+            "estradiol": { "type": "integer", "minimum": 0, "maximum": 100 },
+            "testosterone": { "type": "integer", "minimum": 0, "maximum": 100 },
+            "cortisol": { "type": "integer", "minimum": 0, "maximum": 100 }
+          },
+          "additionalProperties": false
+        },
+        "somatic_telemetry": {
+          "type": "object",
+          "description": "Relative simulation indices. Register shift is centered on 50.",
+          "required": ["hrv", "peripheral_perfusion", "muscle_tension", "postural_bracing", "vocal_register", "register_shift", "energy_expenditure"],
+          "properties": {
+            "hrv": { "type": "integer", "minimum": 0, "maximum": 100 },
+            "peripheral_perfusion": { "type": "integer", "minimum": 0, "maximum": 100 },
+            "muscle_tension": { "type": "integer", "minimum": 0, "maximum": 100 },
+            "postural_bracing": { "type": "integer", "minimum": 0, "maximum": 100 },
+            "vocal_register": { "type": "integer", "minimum": 0, "maximum": 100 },
+            "register_shift": { "type": "integer", "minimum": 0, "maximum": 100 },
+            "energy_expenditure": { "type": "integer", "minimum": 0, "maximum": 100 }
+          },
+          "additionalProperties": false
+        },
         "polyvagal_mode": {
           "type": "string",
           "enum": [
@@ -50,12 +79,55 @@
           ],
           "description": "Operational cognitive circuit: 'deliberative' (cortical/regulated loop with arbitration, masking, and reasoned speech) vs 'reactive' (limbic short-circuit where acute emotional pressure or adrenaline bypasses arbitration into direct visceral reaction)"
         },
-        "arousal": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "arousal": { "type": "integer", "minimum": 0, "maximum": 100, "description": "General autonomic activation." },
+        "sexual_drive": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Background sexual drive for an eligible adult character." },
+        "orgasm": { "type": "boolean", "description": "True on the adult sexual pleasure threshold crossing that triggered an orgasm." },
+        "orgasm_recovery": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Recovery remaining, from 100 at onset to 0 at completion." },
+        "lingering_arousal": { "type": "boolean", "description": "The current adult response is predominantly carried from an earlier tick." },
+        "physical_pleasure": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Current enjoyment of an ordinary bodily sensation." },
+        "social_comfort": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Non-sexual comfort from affectionate contact, such as being held or reassured. Never feeds sexual arousal." },
+        "playful_stimulation": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Lift from playful physical stimulation such as tickling. Never feeds sexual arousal." },
+        "visceral_comfort": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Internal contentment such as warmth from hot food or drink. Never feeds sexual arousal." },
+        "sexual_pleasure": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Current felt sexual enjoyment for a confirmed adult. Independently assessed from arousal." },
+        "body_temperature": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Core/skin thermal state; 50 is neutral, higher is flushed or overheated, lower is chilled." },
+        "musculoskeletal_soreness": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Localized or general muscle ache and strain. Somatic state, independent of emotional stress." },
+        "ocular_fatigue": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Tired, strained eyes from reading or screen use. Somatic state, independent of emotional stress." },
+        "headache": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Cephalic pain onset or presence. Somatic state, independent of emotional stress." },
+        "sexual_excitation": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Excitatory bodily signal before inhibition, including carried and sleep-related responses." },
+        "sexual_inhibition": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Current physiological damping of sexual excitation." },
+        "sexual_arousal": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Current physiological sexual arousal for an eligible adult character." },
+        "visceral_revulsion": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Current bodily revulsion following an appraisal of disgust." },
         "stress": { "type": "integer", "minimum": 0, "maximum": 100 },
-        "fatigue": { "type": "integer", "minimum": 0, "maximum": 100 },
-        "pain": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "fatigue": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Accumulated physical fatigue." },
+        "sleep_debt": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Accumulated need for sleep." },
+        "exhaustion": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Severity derived from high physical fatigue or sleep debt." },
+        "activity": { "type": "string", "enum": ["awake", "resting", "sleeping"], "description": "Current activity state supplied by the scene." },
+        "exertion": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Current physical effort while awake." },
+        "hunger": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Accumulated hunger relieved by food intake." },
+        "cold_discomfort": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Current felt cold, which adjusts over time toward the exposure level." },
+        "cold_exposure": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Current environmental cold exposure, with zero representing no exposure." },
+        "heat_discomfort": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Current felt heat, which adjusts over time toward the exposure level." },
+        "heat_exposure": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Current environmental heat exposure." },
+        "noise_discomfort": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Current sensory discomfort from noise and any lingering effects." },
+        "noise_exposure": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Current environmental noise exposure." },
+        "bright_light_discomfort": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Current sensory discomfort from bright light and any lingering effects." },
+        "bright_light_exposure": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Current environmental bright light exposure." },
+        "pain": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Legacy snapshot field for pain." },
+        "physical_pain": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Physical pain intensity. A value of 100 represents acute overload." },
+        "emotional_distress": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Emotional distress intensity." },
+        "physical_pain_tolerance": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Character tolerance for physical pain. Higher scores reduce its contribution to stress." },
+        "emotional_distress_tolerance": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Character tolerance for emotional distress. Higher scores reduce its contribution to stress." },
+        "sleep_stage": { "type": "string", "enum": ["REM", "NREM"], "description": "Approximate stage during sleep." },
+        "somatic_map": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": { "type": "integer", "minimum": 0, "maximum": 100 }
+          }
+        },
         "primary_somatic_zones": {
           "type": "array",
+          "minItems": 2,
           "items": {
             "type": "string",
             "enum": [
@@ -72,7 +144,12 @@
           "type": "string",
           "description": "Obsessive fixation on a trivial sensory anchor during high stress or freeze (e.g. 'frayed hem of coat', 'ticking clock')"
         },
-        "autonomic_surge": { "type": "boolean" }
+        "autonomic_surge": { "type": "boolean" },
+        "involuntary_response": {
+          "type": "string",
+          "enum": ["none", "brace", "freeze"],
+          "description": "Automatic bodily response already occurring in this snapshot."
+        }
       }
     },
     "affective_state": {
@@ -84,6 +161,12 @@
         "impulse"
       ],
       "properties": {
+        "emotions": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0, "maximum": 100 }
+        },
+        "initiative": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "release_state": { "type": "object" },
         "primary_emotion": { "type": "string" },
         "secondary_emotion": { "type": "string" },
         "emotional_intensity": { "type": "integer", "minimum": 0, "maximum": 100 },
@@ -178,6 +261,7 @@
           "resentment_friction"
         ],
         "properties": {
+          "intimacy": { "type": "integer", "minimum": 0, "maximum": 100 },
           "emotional_safety": { "type": "integer", "minimum": 0, "maximum": 100 },
           "attraction_physical": { "type": "integer", "minimum": 0, "maximum": 100 },
           "attraction_emotional": { "type": "integer", "minimum": 0, "maximum": 100 },
@@ -229,7 +313,7 @@
         "salience_score": { "type": "integer", "minimum": 0, "maximum": 100 },
         "arbitration_status": {
           "type": "string",
-          "enum": ["arbitrated", "bypassed_reactive"],
+          "enum": ["arbitrated", "bypassed_reactive", "impulse_override"],
           "description": "Whether drives were deliberated across weights ('arbitrated') or preempted by limbic emergency lock ('bypassed_reactive')"
         },
         "internal_friction": {
@@ -252,11 +336,11 @@
     },
     "output_vector": {
       "type": "object",
-      "required": ["feels", "thinks", "says", "does"],
+      "required": ["feels"],
       "properties": {
         "feels": {
           "type": "string",
-          "description": "Somatic & visceral manifestations across 2+ body zones"
+          "description": "Somatic and visceral manifestations across 2+ body zones, including any involuntary response already occurring"
         },
         "thinks": {
           "type": "string",
@@ -264,11 +348,11 @@
         },
         "says": {
           "type": "string",
-          "description": "Spoken dialogue intent: shaped by social facade and defense posture in deliberative mode; raw vocal reflex (snap, blunt denial, sharp interruption, stammer, silence) in reactive mode"
+          "description": "Optional dialogue intent supplied by the cognitive pipeline"
         },
         "does": {
           "type": "string",
-          "description": "Physical action: deliberate staging and tells in deliberative mode; involuntary motor reflex (slam, step in, recoil, freeze, bolt) in reactive mode"
+          "description": "Optional action supplied by the cognitive pipeline"
         }
       }
     }

@@ -1,0 +1,108 @@
+---
+# Copy to Characters/<slug>.yaml and replace the sample defaults.
+physical_pain_baseline: 0
+emotional_distress_baseline: 0
+physical_pain_tolerance: 50
+emotional_distress_tolerance: 50
+biological_sex: unspecified  # female, male, intersex, or unspecified
+arousal_regions: null  # Optional list of genital sites. [] uses shared regions only.
+somatic_baselines: {}  # Optional independent 0–100 estradiol, testosterone, resting_register indices
+pleasure_sources: []  # General enjoyment, e.g. solving a puzzle with a friend
+physical_pleasure_sources: []  # Bodily comfort, e.g. warm water on tired hands
+sexual_pleasure_sources: []  # Optional private preferences for a confirmed adult
+intimacy_boundaries: []  # Optional authored commitments and limits that guide intimate choices
+sexual_drive_baseline: 50
+physiology_calibration:
+  hunger_awake_per_hour: 4.0
+  hunger_sleeping_per_hour: 2.0
+  fatigue_awake_per_hour: 0.8
+  fatigue_exertion_per_hour: 0.04
+  fatigue_resting_recovery_per_hour: 2.0
+  fatigue_sleep_recovery_per_hour: 5.0
+  sleep_debt_awake_per_hour: 1.5
+  sleep_debt_resting_per_hour: 0.5
+  sleep_debt_sleep_recovery_per_hour: 5.7  # Ledger calibration: 8h sleep cleared debt 46 -> 0.4
+  max_elapsed_hours_per_tick: 12.0  # Offline time cannot fast-forward the body
+  sexual_arousal_half_life_minutes: 12.0
+  orgasm_threshold: 85
+  orgasm_recovery_minutes: 10.0  # Reference interval before endocrine profile adjustment
+excluded_cues: []
+name: "[Full Name]"
+call_name: null
+age: 18
+canon_adult: false
+physical: "[Coloration, features, bone structure, movement — show, never category-label]"
+voice_archetype: "[A-F or hybrid]"
+cultural_bias: "[Belief/Heritage/Era — temporal tracking defaults (e.g. covenant, linear progress, cyclic liturgy)]"
+active_focus: "Realm [N] — [Name]"
+latent_anchors: ["Realm [a] — [Name]", "Realm [b] — [Name]", "Realm [c] — [Name]"]
+cognitive_bias: "[Bias Name] — [one-line rewrite rule]"
+cognitive_gift: "[Gift Name] — [one-line resonance rule]"
+defense_posture_default: none
+social_facade_default: cool_politeness
+default_somatic_alignment: "[throat, breath, jaw, posture, hands…]"
+
+# Build defaults only. Runtime evolution → Characters/[slug]_log.yaml (not this file).
+transformation_weights:
+  active_focus: 70
+  latent_anchors:
+    Realm_II: 15
+    Realm_VIII: 15
+  bias_strength: 60
+  somatic_flexibility: 40
+
+depth_of_knowledge:
+  general: "[broad understanding]"
+  esoteric: "[ritual/occult knowledge level]"
+  personal: "[memory clarity vs. blanks]"
+
+voice:
+  baseline: "[register summary — e.g. 'Breathy, melodic, childlike lilt; vulnerable warmth']"
+  register: plain  # plain | colloquial | literary | formal | technical
+  banned_registers: [clinical, systems_tech, corporate_ops]  # lexicons blocked in spoken speech
+  allowed_terms: []  # domain carve-outs this character naturally uses (e.g. ["torque", "gauge"])
+  syntactical_engine: "[concrete sentence structures and patterns — e.g. 'Fragmented clauses; breathy upward inflection; heavy oh/well/you know; short 3-5 word bursts']"
+  conversational_stance: "[dominant | yielding | evasive | counter-querying | directive | buffering]"
+  verbal_defense: "[verbal action under pressure — e.g. 'insulates with technical jargon', 'deflects with questions', 'over-explains', 'silences self', 'smothers with care']"
+  generative_stance: "[verbal action under safety/trust — e.g. 'unhurried, expansive explanations', 'invites collaborative discovery', 'grounds with direct, gentle clarity']"
+  hard_bans: ["[what this character never says — e.g. 'Intellectual jargon', 'cold precision']"]
+  forbidden_phrases: []  # exact words/phrases rejected at resolve (e.g. ["certainly", "my bad"])
+  forbidden_openers: []  # exact reply openers rejected at resolve (e.g. ["Of course.", "Actually,"])
+  contractions: allow  # allow | never | prefer
+  max_words_reactive: null  # optional spoken word cap in reactive/freeze regime (default 120)
+  cadence: {}  # optional: {typical_words: [8, 45], sentence_style: clipped | balanced | expansive}
+  signature_tics: ["[repeated words/gestures — e.g. a clipped aside or a pause before answering]"]
+  exemplars: []  # optional 3-5 short in-character lines (neutral, defensive, reactive, warm)
+  relational_verbal_shifts:
+    "[Target Character Name]": "[specific verbal posture towards this character — e.g. 'short directive bursts, cuts off emotional preambles']"
+
+history_anchors:
+  - "[Anchor 1 — coarse, scene-useful; memories stay vague unless triggered]"
+  - "[Anchor 2]"
+  - "[Anchor 3]"
+
+skills: []
+relationships: []
+# - other: "[Name]"
+#   dynamic: "[bond type]"
+#   notes: "[how Focus/Bias warps them]"
+
+# Use stable keys for the entries below.
+motivations: {}
+# protect_family:
+#   reason: "[Why protecting family matters]"
+#   awareness: "[conscious, partial, or unconscious]"
+goals: {}
+# bring_sister_home:
+#   objective: "[What they want to make happen]"
+#   horizon: "[scene, ongoing, or long_term]"
+#   motivation: protect_family
+incentives: {}
+# quiet_route:
+#   trigger: "[What makes this reward, cost, or risk relevant]"
+#   stake: "[What the character expects to gain or lose]"
+#   goal: bring_sister_home
+
+scene_seeds:
+  - "[Place + pressure + object]"
+  - "[Alternate seed]"

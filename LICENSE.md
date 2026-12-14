@@ -1,9 +1,9 @@
 # Licensing
 
-Derived framework specifications, prompts, schemas, YAML catalogs, templates and this skill's adaptation of them are provided under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), with attribution to Robert Weast and the upstream Simulacra project.
+Files in references/ are distributed under PolyForm Shield 1.0.0. See [the full license](references/LICENSE) and [disclaimer](references/DISCLAIMER.md).
 
-https://creativecommons.org/licenses/by-sa/4.0/
+Required Notice: Copyright Cian Didymos
 
-Executable utility scripts authored for this downstream repository are licensed under MIT.
+The downstream skill instructions and documentation retain CC BY-SA 4.0 attribution to Robert Weast and Simulacra. https://creativecommons.org/licenses/by-sa/4.0/
 
-No rights are granted to named author-local character cards, filled logs, relationship maps, or other reserved material excluded by the upstream license. See https://github.com/Daystar79/Simulacra/blob/main/LICENSE.md.
+The downstream Python packaging and validation utilities retain MIT terms. Neither downstream license applies to the bundled upstream files.

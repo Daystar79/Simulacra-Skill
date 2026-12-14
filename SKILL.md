@@ -7,9 +7,9 @@ description: Character cognition, embodied decision-making, stateful roleplay, a
 This skill is a downstream adapter of [Daystar79/Simulacra](https://github.com/Daystar79/Simulacra), not a replacement psychology engine.
 
 ## Activation
-1. Identify mode: `simulate`, `design`, `draft`, `audit`, or `commit`. Ask only when the request cannot determine it.
-2. Read `references/CognitivePipeline.md`, `references/Rules_Index.md`, `references/Modules.md`, `references/psychosomatic_state.json`, and `references/realm_data.yaml`. The upstream source wins over summaries here.
-3. Load the requested character card, durable log, and event/scene context from the user's project. Never invent missing card facts or claim a file was loaded when it was not.
+1. For live Golem sessions use the runtime section below. Otherwise identify mode: `simulate`, `design`, `draft`, `audit`, or `commit`. Ask only when the request cannot determine it.
+2. Read `references/CognitivePipeline.md`, `references/rules_index.yaml`, `references/modules.yaml`, `references/psychosomatic_state.json`, and `references/realm_data.yaml`. The upstream source wins over summaries here.
+3. Resolve upstream references by basename under references/. Start new profiles from references/_template.yaml and references/_log_template.yaml. Load the requested character card, durable log, and event/scene context from the user's project. Never invent missing card facts or claim a file was loaded when it was not.
 4. For drafting read `references/Main.md`; for design read `references/Design_QA_Protocol.md` and follow its mandatory project-context load manifest.
 5. Execute the cognitive pipeline **before** rendering prose or dialogue. Apply only enabled and verified module hooks.
 6. Keep the framework's internal state and terminology off-page in creative output. Show only the requested output; offer diagnostics separately when asked.
@@ -34,5 +34,16 @@ This skill is a downstream adapter of [Daystar79/Simulacra](https://github.com/D
 ## Missing inputs
 If the source files or character state cannot be loaded, identify the missing inputs. Do not pretend a simulation was run at full fidelity.
 
+## Live Golem sessions
+
+Use this route when the user requests the engine or supplies a configured Golem profile. The Python runtime is separate. Check UPSTREAM.md, references/DISCLAIMER.md and references/LLM_SLM_CONTRACT.md. Verify the selected checkout, profile and host context against Muse.AI/SKILL.md there. If unavailable, report the missing dependency and offer offline simulation. Never represent a prose approximation as a database event.
+
+1. Confirm authorization for persistent operation before preparing events. Use the host's existing profile binding and context manifest. Keep each character's SQLite database isolated. Never initialize over an existing profile or mix in assistant memory.
+2. Use the checkout's scripts/run.py golem loop CLI with the bound profile arguments. Check status and pending work. Pass a stable incoming event ID and context to prepare --event - as JSON via stdin. Resume older pending work first. Reuse the same ID on retries.
+3. For pending work, use the prepared request as authoritative identity, memory, bodily state and available actions. Make one decision following the contract. Preserve agency and competence limits. Do not independently advance physiology or invent memories.
+4. Submit the matching character_id, event id and decision JSON to resolve --receipt - via stdin. For an already resolved event use its existing receipt. Deliver a returned reply once, verbatim. Respect silence and idle status. Keep private state out of dialogue.
+5. Use runtime operations for durable changes. Never hand-edit SQLite or mirror state into offline logs. Scheduling and external actions require separate authorization.
+
 ## Distribution
-The bundled references are upstream-derived and retain CC BY-SA 4.0 terms. Scripts are MIT. Do not distribute named author-local character cards or filled logs. See `LICENSE.md` and `UPSTREAM.md`.
+
+See LICENSE.md for downstream terms and references/LICENSE for PolyForm Shield terms. Exclude personal cards and histories.
