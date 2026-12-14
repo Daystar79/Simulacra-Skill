@@ -1,6 +1,6 @@
 # Simulacra Skill
 
-[Download for ChatGPT](https://github.com/Daystar79/Simulacra-Skill/raw/refs/heads/main/dist/simulacra-chatgpt.zip) · [Download for Codex and other agents](https://github.com/Daystar79/Simulacra-Skill/raw/refs/heads/main/dist/simulacra.zip) · [Installation](INSTALL.md)
+[Download for Gemini](https://github.com/Daystar79/Simulacra-Skill/raw/refs/heads/main/dist/simulacra-gemini.zip) · [Download for ChatGPT](https://github.com/Daystar79/Simulacra-Skill/raw/refs/heads/main/dist/simulacra-chatgpt.zip) · [Download for Codex and other agents](https://github.com/Daystar79/Simulacra-Skill/raw/refs/heads/main/dist/simulacra.zip) · [Installation](INSTALL.md)
 
 Simulate a character, design a scene, draft prose, check continuity or review durable changes. Try “Use Simulacra to help me create a new character from the blank YAML template. Ask one question at a time.”
 

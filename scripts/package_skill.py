@@ -8,6 +8,26 @@ import sys
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+def build_gemini(dest):
+    """Package only the declarative skill files for Gemini import."""
+    with zipfile.ZipFile(dest, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+        for source in sorted(REQUIRED):
+            target = "references/LICENSE.txt" if source == "references/LICENSE" else source
+            if Path(target).suffix not in {".md", ".txt", ".json", ".yaml"} or "scripts" in Path(target).parts:
+                raise ValueError(f"Unsupported Gemini file {source}")
+            data = (ROOT / source).read_bytes()
+            if source in {"SKILL.md", "LICENSE.md"}:
+                data = data.replace(b"references/LICENSE", b"references/LICENSE.txt")
+            if source == "UPSTREAM.md":
+                data += b"\nThe Gemini archive stores LICENSE as references/LICENSE.txt.\n"
+            archive.writestr("simulacra/" + target, data)
+    with zipfile.ZipFile(dest) as archive:
+        assert archive.testzip() is None
+        assert "simulacra/SKILL.md" in archive.namelist()
+        assert archive.read("simulacra/references/LICENSE.txt") == (ROOT / "references/LICENSE").read_bytes()
+    print(f"Built {dest} ({len(REQUIRED)} files)")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, default=ROOT / "dist")
@@ -15,6 +35,7 @@ def main():
     subprocess.run([sys.executable, str(ROOT / "scripts" / "validate_skill.py")], check=True)
     files = [ROOT / rel for rel in sorted(REQUIRED + ["scripts/validate_skill.py", "scripts/package_skill.py"])]
     args.output.mkdir(parents=True, exist_ok=True)
+    build_gemini(args.output / "simulacra-gemini.zip")
     formats = [
         ("simulacra.skill", "simulacra/"),
         ("simulacra.zip", "simulacra/"),
